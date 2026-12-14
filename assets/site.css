@@ -136,3 +136,11 @@ h1 { font-size: clamp(2.2rem, 4.6vw, 3.6rem); line-height: 1.08; margin: 0 0 20p
   .gallery-row .phone:last-child { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Rechtliche Seiten */
+.legal { max-width: 760px; padding-top: 56px; padding-bottom: 80px; }
+.legal h1 { font-size: 2.2rem; margin: 0 0 24px; }
+.legal h2 { font-size: 1.2rem; margin: 32px 0 8px; }
+.legal p, .legal address { color: var(--text-2); font-style: normal; margin: 0; }
+.foot nav { display: flex; gap: 20px; }
+.cta-center { justify-content: center; margin: 24px 0 20px; }
