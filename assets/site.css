@@ -1,0 +1,138 @@
+/* SYNRIVO Webseite – Farben und Radien aus dem App-Designsystem (lib/core/theme/app_theme.dart) */
+@font-face { font-family: "Roboto"; src: url("fonts/Roboto-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Roboto"; src: url("fonts/Roboto-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+
+:root {
+  --primary: #A3E635;
+  --on-accent: #101412;
+  --running: #60A5FA;
+  --hybrid: #FBBF24;
+  --mind: #A78BFA;
+  --bg: #101412;
+  --surface: #1B231E;
+  --surface-2: #222C25;
+  --text: #F5F7F4;
+  --text-2: #B8C6BA;
+  --outline: #2F3A33;
+  --card-radius: 20px;
+  --button-radius: 12px;
+  --wrap: 1120px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 17px/1.6 "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--primary); }
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
+.accent { color: var(--primary); }
+.small { font-size: .9rem; color: var(--text-2); }
+
+/* Kopfzeile */
+.top { position: sticky; top: 0; z-index: 10; background: rgba(16,20,18,.86); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--outline); }
+.top-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 700; letter-spacing: .18em; font-size: 1.05rem; }
+.brand img { border-radius: 8px; }
+.brand .dot { color: var(--primary); }
+.nav { display: flex; gap: 24px; }
+.nav a { color: var(--text-2); text-decoration: none; font-size: .95rem; }
+.nav a:hover { color: var(--text); }
+
+/* Einstieg */
+.hero { padding: 72px 0 56px; overflow: hidden; }
+.hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; }
+.eyebrow { color: var(--primary); font-weight: 700; text-transform: uppercase; letter-spacing: .12em; font-size: .8rem; margin: 0 0 12px; }
+h1 { font-size: clamp(2.2rem, 4.6vw, 3.6rem); line-height: 1.08; margin: 0 0 20px; letter-spacing: -.01em; }
+.lead { font-size: 1.15rem; color: var(--text-2); margin: 0 0 28px; max-width: 34em; }
+.cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border-radius: var(--button-radius); font-weight: 700; text-decoration: none; }
+.btn-primary { background: var(--primary); color: var(--on-accent); }
+.btn-primary:hover { filter: brightness(1.08); }
+.btn-ghost { border: 1px solid var(--outline); color: var(--text); }
+.btn-ghost:hover { border-color: var(--text-2); }
+.facts { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px 20px; color: var(--text-2); font-size: .95rem; }
+.facts li::before { content: "✓"; color: var(--primary); font-weight: 700; margin-right: 8px; }
+
+.hero-phones { position: relative; height: 560px; }
+.phone { margin: 0; border-radius: 34px; overflow: hidden; border: 6px solid #2A332D; background: #000; box-shadow: 0 30px 80px rgba(0,0,0,.5); }
+.hero-phones .phone { position: absolute; width: 250px; }
+.phone-front { right: 30px; top: 0; z-index: 2; }
+.phone-back { right: 230px; top: 50px; opacity: .9; transform: rotate(-4deg); }
+
+/* Bereiche */
+.tabs-strip { border-top: 1px solid var(--outline); border-bottom: 1px solid var(--outline); background: var(--surface); }
+.tabs-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; padding-top: 22px; padding-bottom: 22px; color: var(--text-2); font-size: .92rem; }
+.tabs-row b { display: block; color: var(--text); font-size: 1.05rem; }
+
+/* Funktionen */
+.features, .privacy, .gallery { padding: 88px 0; }
+.section-title { font-size: clamp(1.8rem, 3.2vw, 2.5rem); line-height: 1.15; margin: 0 0 12px; }
+.section-lead { color: var(--text-2); font-size: 1.1rem; margin: 0 0 48px; max-width: 40em; }
+.feature { display: grid; grid-template-columns: 1fr 280px; gap: 64px; align-items: center; padding: 40px 0; border-top: 1px solid var(--outline); }
+.feature.reverse { grid-template-columns: 280px 1fr; }
+.feature.reverse .feature-text { order: 2; }
+.feature h3 { font-size: 1.7rem; margin: 0 0 12px; line-height: 1.2; }
+.feature p { color: var(--text-2); margin: 0 0 16px; }
+.tag { display: inline-block; font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 4px 12px; border-radius: 20px; margin: 0 0 14px !important; }
+.tag-primary { background: rgba(163,230,53,.14); color: var(--primary) !important; }
+.tag-hybrid { background: rgba(251,191,36,.14); color: var(--hybrid) !important; }
+.tag-mind { background: rgba(167,139,250,.16); color: var(--mind) !important; }
+.tag-running { background: rgba(96,165,250,.16); color: var(--running) !important; }
+.ticks { list-style: none; padding: 0; margin: 0; }
+.ticks li { position: relative; padding-left: 28px; margin: 8px 0; }
+.ticks li::before { content: ""; position: absolute; left: 4px; top: .55em; width: 10px; height: 10px; border-radius: 3px; background: var(--primary); }
+
+/* Daten */
+.privacy { background: var(--surface); border-top: 1px solid var(--outline); border-bottom: 1px solid var(--outline); }
+.cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.card { background: var(--bg); border: 1px solid var(--outline); border-radius: var(--card-radius); padding: 24px; }
+.card h3 { margin: 0 0 8px; font-size: 1.15rem; }
+.card p { margin: 0; color: var(--text-2); font-size: .97rem; }
+.more { margin: 28px 0 0; font-weight: 700; }
+
+/* Galerie */
+.gallery-row { display: grid; grid-template-columns: repeat(3, 240px); gap: 32px; justify-content: center; }
+
+/* Testphase */
+.beta { padding: 0 0 96px; }
+.beta-box { max-width: 760px; text-align: center; background: var(--surface); border: 1px solid var(--outline); border-radius: 28px; padding: 48px 32px; }
+.beta h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin: 0 0 14px; line-height: 1.2; }
+.beta p { color: var(--text-2); margin: 0 auto 12px; max-width: 34em; }
+
+/* Fußzeile */
+.foot { border-top: 1px solid var(--outline); padding: 32px 0 40px; }
+.foot-inner { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; }
+.brand-small { font-size: .9rem; }
+.foot nav a { color: var(--text-2); }
+.foot .small { margin: 0; flex-basis: 100%; }
+
+/* Tablet und Smartphone */
+@media (max-width: 900px) {
+  .hero { padding-top: 48px; }
+  .hero-grid { grid-template-columns: 1fr; }
+  .hero-phones { height: 470px; }
+  .hero-phones .phone { width: 210px; }
+  .phone-front { right: auto; left: 50%; transform: translateX(-20%); }
+  .phone-back { right: auto; left: 50%; transform: translateX(-90%) rotate(-4deg); }
+  .tabs-row { grid-template-columns: repeat(2, 1fr); }
+  .feature, .feature.reverse { grid-template-columns: 1fr; gap: 28px; }
+  .feature.reverse .feature-text { order: 0; }
+  .feature .phone { width: 240px; margin: 0 auto; }
+  .cards { grid-template-columns: 1fr 1fr; }
+  .gallery-row { grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .phone { border-radius: 24px; border-width: 4px; }
+}
+@media (max-width: 560px) {
+  body { font-size: 16px; }
+  .nav { gap: 14px; }
+  .nav a:nth-child(2) { display: none; }
+  .cards { grid-template-columns: 1fr; }
+  .features, .privacy, .gallery { padding: 64px 0; }
+  .gallery-row { grid-template-columns: 1fr 1fr; }
+  .gallery-row .phone:last-child { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
